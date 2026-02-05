@@ -1,0 +1,228 @@
+﻿<Window x:Class="Dziennik_awarii.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Dziennik_awarii"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Title="Dziennik awarii" Height="620" Width="1020" Language="pl-PL">
+    <Window.Resources>
+        <!-- Rounded, colorful button style -->
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Padding" Value="22,12"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" CornerRadius="4" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,2,6,2"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1B5E20"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2E7D32"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#BDBDBD"/>
+                                <Setter Property="Foreground" Value="#EEEEEE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Accent style for secondary buttons -->
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Accent style for caution buttons -->
+        <Style x:Key="WarningButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="16">
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#E3F2FD" Offset="0"/>
+                <GradientStop Color="#FFFDE7" Offset="0.5"/>
+                <GradientStop Color="#E8F5E9" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Role + password -->
+        <Border Grid.Row="0" Padding="10" BorderBrush="#DDD" BorderThickness="1" CornerRadius="4" Margin="0 0 0 10" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Rola użytkownika:" VerticalAlignment="Center" Margin="0 0 10 0" />
+                <ComboBox x:Name="RoleInput" Width="160" SelectionChanged="RoleInput_SelectionChanged" Margin="0 0 10 0">
+                    <ComboBoxItem Content="Admin" />
+                    <ComboBoxItem Content="Automatyk" />
+                </ComboBox>
+                <TextBlock Text="Hasło:" VerticalAlignment="Center" Margin="0 0 6 0" />
+                <PasswordBox x:Name="PasswordInput" Width="160" Margin="0 0 10 0" />
+                <Button x:Name="LoginButton" Content="Zaloguj" Padding="12 4" Click="LoginButton_Click" />
+                <TextBlock x:Name="LoginStatus" Margin="10 0 0 0" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <!-- Clock (top-right) -->
+        <TextBlock Grid.Row="0" x:Name="ClockLabel" HorizontalAlignment="Right" VerticalAlignment="Center"
+                   Margin="0 0 4 10" FontSize="18" FontWeight="SemiBold" Foreground="#0D47A1" />
+
+        <!-- existing form, search, and grid moved to rows 1-3 -->
+        <Border Grid.Row="1" Padding="12" BorderBrush="#90CAF9" Background="#E3F2FD" BorderThickness="1" CornerRadius="10" Margin="0 0 0 12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0 0 10 0">
+                    <TextBlock Text="Data" Margin="0 0 0 4" FontWeight="SemiBold" Foreground="#1E88E5" />
+                    <DatePicker x:Name="DateInput" SelectedDate="{x:Static sys:DateTime.Today}" FontSize="16">
+                        <DatePicker.CalendarStyle>
+                            <Style TargetType="Calendar">
+                                <Setter Property="FontSize" Value="16" />
+                                <Setter Property="Padding" Value="8" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Calendar">
+                                            <Grid>
+                                                <CalendarItem x:Name="calendarItem" />
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="CalendarDayButtonStyle">
+                                    <Setter.Value>
+                                        <Style TargetType="CalendarDayButton">
+                                            <Setter Property="FontSize" Value="16" />
+                                            <Setter Property="MinWidth" Value="34" />
+                                            <Setter Property="MinHeight" Value="28" />
+                                        </Style>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="CalendarButtonStyle">
+                                    <Setter.Value>
+                                        <Style TargetType="CalendarButton">
+                                            <Setter Property="FontSize" Value="16" />
+                                            <Setter Property="Padding" Value="6" />
+                                        </Style>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DatePicker.CalendarStyle>
+                    </DatePicker>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0 0 10 0">
+                    <TextBlock Text="Opis" Margin="0 0 0 4" FontWeight="SemiBold" Foreground="#F57C00" />
+                    <TextBox x:Name="OpisInput" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="80" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="0 0 10 0">
+                    <TextBlock Text="Maszyna" Margin="0 0 0 4" FontWeight="SemiBold" />
+                    <ComboBox x:Name="MaszynaInput" IsEditable="False">
+                        <ComboBoxItem Content="TBA8" />
+                        <ComboBoxItem Content="Linker" />
+                        <ComboBoxItem Content="Etykieciarka" />
+                        <ComboBoxItem Content="zbiorcza" />
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Margin="0 0 10 0">
+                    <TextBlock Text="Wykonawca" Margin="0 0 0 4" FontWeight="SemiBold" Foreground="#8E24AA" />
+                    <TextBox x:Name="WykonawcaInput" MinWidth="140" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="0 22 0 0">
+                    
+                </StackPanel>
+
+                <StackPanel Grid.Column="5" Grid.ColumnSpan="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="10 18 0 0">
+                    <Button x:Name="DodajButton" Content="Dodaj" Margin="0 0 8 0" Click="Dodaj_Click" />
+                    <Button x:Name="ZapiszTxtButton" Content="Zapisz do TXT" Margin="0 0 8 0" Click="ZapiszTxt_Click" Style="{StaticResource SecondaryButton}" />
+                    <Button x:Name="ZapiszExcelButton" Content="Zapisz do Excela" Click="ZapiszExcel_Click" Style="{StaticResource WarningButton}" />
+                    <Button x:Name="SprawdzAktualizacjeButton" Content="Sprawdź aktualizację" Margin="8 0 0 0" Click="SprawdzAktualizacje_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Padding="12" BorderBrush="#A5D6A7" Background="#E8F5E9" BorderThickness="1" CornerRadius="10" Margin="0 0 0 12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" Margin="0 0 10 0" Text="Szukaj po maszynie:" FontWeight="SemiBold" />
+                <TextBox Grid.Column="1" x:Name="SearchMaszynaInput" TextChanged="SearchMaszynaInput_TextChanged" MinWidth="240" />
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="3" x:Name="EntriesGrid" AutoGenerateColumns="False" IsReadOnly="False" CurrentCellChanged="EntriesGrid_CurrentCellChanged"
+                  FontSize="14" HeadersVisibility="Column" ScrollViewer.VerticalScrollBarVisibility="Auto" AlternationCount="2">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="VerticalAlignment" Value="Top" />
+                    <Setter Property="Margin" Value="0,2,0,2" />
+                    <Setter Property="Background" Value="#FFFFFF" />
+                    <Style.Triggers>
+                        <Trigger Property="AlternationIndex" Value="1">
+                            <Setter Property="Background" Value="#FFFDE7" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Resources>
+                <Style TargetType="TextBlock">
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                    <Setter Property="Padding" Value="4" />
+                </Style>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                    <Setter Property="Padding" Value="6" />
+                    <Setter Property="Background" Value="#90CAF9" />
+                    <Setter Property="Foreground" Value="#0D47A1" />
+                </Style>
+            </DataGrid.Resources>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Data" Binding="{Binding Data, StringFormat={}{0:dd.MM.yyyy}}" Width="1*" IsReadOnly="True" />
+                <DataGridTextColumn Header="Godzina" Binding="{Binding Data, StringFormat={}{0:HH:mm}}" Width="0.6*" IsReadOnly="True" />
+                <DataGridTextColumn Header="Opis" Binding="{Binding Opis}" Width="2.2*" IsReadOnly="True">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap" />
+                            <Setter Property="Padding" Value="4" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Maszyna" Binding="{Binding Maszyna}" Width="*" IsReadOnly="True" />
+                <DataGridTextColumn Header="Wykonawca" Binding="{Binding Wykonawca}" Width="*" IsReadOnly="True" />
+                
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
